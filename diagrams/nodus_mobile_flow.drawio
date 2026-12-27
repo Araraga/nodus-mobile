@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net" modified="2026-12-21T13:16:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="mobile-flow" name="Mobile App Flow">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="mf-title" value="Mobile Application Flowchart (nodus_mobile)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="460" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mf-start" value="Start&#xa;(App.js / Load Geist Fonts)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="70" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-home" value="HomeScreen&#xa;(Fetch GET /api/mountains)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="160" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-dec1" value="Mountains API&#xa;Available?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="485" y="250" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-fb1" value="Use Local Fallback&#xa;(INITIAL_MOUNTAINS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="720" y="262" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-select-mtn" value="User Selects Mountain&#xa;(Prau / Rinjani / Merbabu / Semeru)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="440" y="370" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-trail" value="MountainTrailScreen&#xa;(Satellite Map + MOUNTAIN_TRAILS&#xa;+ Fetch GET /api/devices)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="425" y="465" width="270" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-pick" value="Select Node Marker /&#xa;Search Device Code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="450" y="570" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-dec2" value="GET /api/tracking/:id/history&#xa;Has Data?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="455" y="655" width="210" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-fb2" value="Use PRAU_REAL_TRAIL&#xa;Fallback (Mount Prau)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="730" y="670" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-render" value="2.0s Trail Animation + Telemetry Bottom Sheet&#xa;+ TimelineSlider Scrubbing (WIB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="415" y="780" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-dash" value="DashboardScreen (Optional)&#xa;MQTT WSS (:8884) Real-time + DataCard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="160" width="240" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="mf-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-start" target="mf-home">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-home" target="mf-dec1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-e3" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-dec1" target="mf-select-mtn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-e4" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-dec1" target="mf-fb1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-fb1" target="mf-select-mtn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="815" y="398" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mf-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-select-mtn" target="mf-trail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-trail" target="mf-pick">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-pick" target="mf-dec2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-e9" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-dec2" target="mf-render">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-e10" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-dec2" target="mf-fb2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf-e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-fb2" target="mf-render">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="825" y="810" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mf-e12" value="MQTT Mode" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="mf-home" target="mf-dash">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
